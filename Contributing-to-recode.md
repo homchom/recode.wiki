@@ -71,6 +71,7 @@ You will want to especially be familiar with the following concepts, as recode u
 2. Kotlin lambdas and `inline` functions
 3. `sealed` types and `object`s
 4. The `by` keyword
+5. Scope functions
 
 ## Working with Git
 
