@@ -39,11 +39,17 @@ Events are recode's version of (Fabric events)[https://fabricmc.net/wiki/tutoria
 
 Recode events are run with the `invoke()` function; when this happens, all listeners (added with `listen()` and `hook()`) are invoked in order. Events are run with **context** and a **result**; the context is like a group of parameters provided by the event, and the result is a mutable object that the event uses after completion. See [`MBlockEntityRenderDispatcher.java`](https://github.com/homchom/recode/blob/main/src/main/java/io/github/homchom/recode/mixin/render/MBlockEntityRenderDispatcher.java) for an example of how events are run and `CodeSearch.kt` for an example of how they are listened to.
 
+Note that **recode events should always be used** over regular Fabric events. If using a Fabric event from another mod (such as the Fabric API), and a recode event corresponding to it does not already exist, wrap it into a recode event using the `wrapEvent()` function.
+
 ### Feature or No Feature?
 
 Eventually, all new features should be created with the `feature {}` function described above. However, the mod is still in beta, and features are limited in functionality. So, when working with many older parts of the mod (such as adding new commands), you will still not use them for now. In general, features and modules should currently only be used for functionality that comes from listening to events.
 
 Unmigrated systems like commands, etc are not yet documented here; for now, if you want to add a command, look at how other commands are defined and try to copy what they do.
+
+### Mixins
+
+[Mixins](https://fabricmc.net/wiki/tutorial:mixin_introduction) are a powerful tool used by Fabric to modify Minecraft's source code. However, they are unsafe and hard to use properly, so in general they should be avoided unless mixins are the only way to achieve what you want. For example, events (see above) are often a sufficient alternative; the [Fabric API](https://github.com/FabricMC/fabric) often has helpful predefined events so you don't have to create a mixin yourself (remember to wrap it into a recode event!).
 
 ## Code and Style Guidelines
 
@@ -57,7 +63,9 @@ Writing safe and clean code is important to ensure that the code you write is (m
 
 ### Kotlin
 
-As the mod is gradually migrating to Kotlin, **prefer writing Kotlin over Java for new files**. When modifying old files written in Java, you can of course keep them as Java. If you do not know the Kotlin language, you will want to familiarize yourself by reading its [documentation](https://kotlinlang.org/docs/getting-started.html). You will want to especially be familiar with the following concepts, as recode uses them extensively:
+As the mod is gradually migrating to Kotlin, **prefer writing Kotlin over Java for new files**. When modifying old files written in Java, you can of course keep them as Java. If you do not know the Kotlin language, you will want to familiarize yourself by reading its [documentation](https://kotlinlang.org/docs/getting-started.html). Note that **Mixins are still written exclusively in Java.**
+
+You will want to especially be familiar with the following concepts, as recode uses them extensively:
 
 1. Extension functions
 2. Kotlin lambdas and `inline` functions
