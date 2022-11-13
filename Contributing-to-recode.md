@@ -39,7 +39,7 @@ Events are recode's version of (Fabric events)[https://fabricmc.net/wiki/tutoria
 
 Recode events are run with the `invoke()` function; when this happens, all listeners (added with `listen()` and `hook()`) are invoked in order. Events are run with **context** and a **result**; the context is like a group of parameters provided by the event, and the result is a mutable object that the event uses after completion. See [`MBlockEntityRenderDispatcher.java`](https://github.com/homchom/recode/blob/main/src/main/java/io/github/homchom/recode/mixin/render/MBlockEntityRenderDispatcher.java) for an example of how events are run and `CodeSearch.kt` for an example of how they are listened to.
 
-Note that **recode events should always be used** over regular Fabric events. If using a Fabric event from another mod (such as the Fabric API), and a recode event corresponding to it does not already exist, wrap it into a recode event using the `wrapEvent()` function.
+Note that **recode events should always be used over regular Fabric events**. If using a Fabric event from another mod (such as the Fabric API), and a recode event corresponding to it does not already exist, wrap it into a recode event using the `wrapEvent()` function.
 
 ### Feature or No Feature?
 
