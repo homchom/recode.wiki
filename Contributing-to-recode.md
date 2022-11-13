@@ -63,15 +63,15 @@ Writing safe and clean code is important to ensure that the code you write is (m
 
 ### Kotlin
 
-As the mod is gradually migrating to Kotlin, **prefer writing Kotlin over Java for new files**. When modifying old files written in Java, you can of course keep them as Java. If you do not know the Kotlin language, you will want to familiarize yourself by reading its [documentation](https://kotlinlang.org/docs/getting-started.html) (don't worry - the basics are extremely simple if you know Java!). Note that **mixins are still written exclusively in Java.**
+As the mod is gradually migrating to Kotlin, **prefer writing Kotlin over Java for new files**. When modifying old files written in Java, you can of course keep them in Java. If you do not know the Kotlin language, you will want to familiarize yourself by reading its [documentation](https://kotlinlang.org/docs/getting-started.html). (Don't worry - the basics are extremely simple if you know Java! You'll be glad you learned it.) Note that **mixins are still written exclusively in Java.**
 
 You will want to especially be familiar with the following concepts, as recode uses them extensively:
 
-1. Extension functions
-2. Kotlin lambdas and `inline` functions
-3. `sealed` types and `object`s
-4. The `by` keyword
-5. Scope functions
+1. [Extensions](https://kotlinlang.org/docs/extensions.html)
+2. [Kotlin lambdas and `inline` functions](https://kotlinlang.org/docs/inline-functions.html)
+3. [`sealed` types and `object`s](https://kotlinlang.org/docs/object-declarations.html)
+4. [The `by` keyword](https://kotlinlang.org/docs/delegation.html)
+5. [Scope functions](https://kotlinlang.org/docs/scope-functions.html)
 
 ## Working with Git
 
