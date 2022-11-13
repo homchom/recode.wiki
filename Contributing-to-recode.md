@@ -19,8 +19,8 @@ Since many of you reading this perhaps have never contributed to an open-source 
 The general process for contributing is as follows:
 
 1. Find something you want to add or fix, if you don't have one already.
-2. If it's anything more than a very minor addition or simple bugfix, start by finding or creating a suggestion or issue report. This can be done on our [Discord](https://discord.gg/GWxWtcwA2C), or via the [Issues](https://github.com/homchom/recode/issues) tab on GitHub. If there is anything you need to know before proceeding, a developer and/or contributor will tell you there.
-3. If you don't have one already, create a fork of the repository to make your code changes on, then create a new branch to make your changes on. If you are not comfortable with using Git or GitHub, see below.
+2. If it's anything more than a very minor addition or simple bugfix, start by finding or creating a suggestion or issue report (don't create one if it already exists!). This can be done on our [Discord](https://discord.gg/GWxWtcwA2C), or via the [Issues](https://github.com/homchom/recode/issues) tab on GitHub. If there is anything you need to know before proceeding, a developer and/or contributor will tell you there.
+3. If you don't have one already, create a fork of the repository to make your code changes on, then create a new branch to make your changes on. If you are not comfortable with using Git or GitHub, see [below](https://github.com/homchom/recode/wiki/Contributing-to-recode#working-with-git).
 4. Once ready, submit your changes for approval by creating a [pull request](https://github.com/homchom/recode/pulls) (PR). Developers and contributors may comment on your PR requesting changes.
 
 ## Navigating the Codebase
@@ -39,7 +39,7 @@ Events are recode's version of [Fabric events](https://fabricmc.net/wiki/tutoria
 
 Recode events are run with the `invoke()` function; when this happens, all listeners (added with `listen()` and `hook()`) are invoked in order. Events are run with **context** and a **result**; the context is like a group of parameters provided by the event, and the result is a mutable object that the event uses after completion. See [`MBlockEntityRenderDispatcher.java`](https://github.com/homchom/recode/blob/main/src/main/java/io/github/homchom/recode/mixin/render/MBlockEntityRenderDispatcher.java) for an example of how events are run and `CodeSearch.kt` for an example of how they are listened to.
 
-Note that **recode events should always be used over regular Fabric events**. If using a Fabric event from another mod (such as the Fabric API), and a recode event corresponding to it does not already exist, wrap it into a recode event using the `wrapEvent()` function.
+Note that **recode events should always be used over regular Fabric events**. If using a Fabric event from another mod (such as the Fabric API), and a recode event corresponding to it does not already exist, wrap it into a recode event using the `wrapEvent()` function; see [`RenderEvents.kt`](https://github.com/homchom/recode/blob/main/src/main/java/io/github/homchom/recode/render/RenderEvents.kt) for an example.
 
 ### Feature or No Feature?
 
@@ -49,7 +49,7 @@ Unmigrated systems like commands, etc are not yet documented here; for now, if y
 
 ### Mixins
 
-[Mixins](https://fabricmc.net/wiki/tutorial:mixin_introduction) are a powerful tool used by Fabric to modify Minecraft's source code. However, they are unsafe and hard to use properly, so in general they should be avoided unless mixins are the only way to achieve what you want. For example, events (see above) are often a sufficient alternative; the [Fabric API](https://github.com/FabricMC/fabric) often has helpful predefined events so you don't have to create a mixin yourself (remember to wrap it into a recode event!).
+[Mixins](https://fabricmc.net/wiki/tutorial:mixin_introduction) are a powerful tool used by Fabric to modify Minecraft's source code. However, they are unsafe and hard to use properly, so in general they should be avoided unless mixins are the only way to achieve what you want. For example, events (see above) are often a sufficient alternative; the [Fabric API](https://github.com/FabricMC/fabric) has many helpful predefined events so you don't have to create a mixin yourself (remember to wrap it into a recode event!).
 
 ## Code and Style Guidelines
 
@@ -63,7 +63,7 @@ Writing safe and clean code is important to ensure that the code you write is (m
 
 ### Kotlin
 
-As the mod is gradually migrating to Kotlin, **prefer writing Kotlin over Java for new files**. When modifying old files written in Java, you can of course keep them as Java. If you do not know the Kotlin language, you will want to familiarize yourself by reading its [documentation](https://kotlinlang.org/docs/getting-started.html). Note that **Mixins are still written exclusively in Java.**
+As the mod is gradually migrating to Kotlin, **prefer writing Kotlin over Java for new files**. When modifying old files written in Java, you can of course keep them as Java. If you do not know the Kotlin language, you will want to familiarize yourself by reading its [documentation](https://kotlinlang.org/docs/getting-started.html) (don't worry - the basics are extremely simple if you know Java!). Note that **mixins are still written exclusively in Java.**
 
 You will want to especially be familiar with the following concepts, as recode uses them extensively:
 
