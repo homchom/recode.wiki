@@ -81,7 +81,5 @@ Git is what we use to track and manage changes to the code by different people. 
 2. **Always create a new branch before starting something new.** This is because pull requests are created from branches, not specific changes. If you create a pull request from a branch and then make new changes on that branch, those new changes are automatically applied to the pull request as well, and as mentioned above we don't want unrelated changes and fixes in the same pull request.
 3. **Know when to merge or rebase.** Git provides two options when combining your local changes and changes from a repository: merge and rebase. If there are no merge conflicts, meaning the two sets of changes can be safely combined without issue, then these two are the same. But when there *are* conflicts, it is important to know the difference. In short, **rebase for unpushed changes** and **merge for pushed changes**. This is because rebase rewrites commit history to make your local changes the newest, rather than introducing additional merge commits. This leads to a cleaner Git tree but **overwrites commit history**, so using it with already public commits is an absolute no-no. If you are unsure, just stick to merge.
 
-## Getting Help
-You can ask for help with any of this in our Discord at any time. Additionally, once you have contributed at least once, you are eligible for the Contributor role on our Discord, which has a chat of its own where you can work more closely with other contributors.
-
-Thanks for reading, and if you choose to contribute, thanks!
+## Conclusion
+Thanks for reading! You can ask for help with any of this in our Discord server at any time. Additionally, once you have contributed at least once, you are eligible for the server's Contributor role, which has a chat of its own where you can work more closely with other contributors.
