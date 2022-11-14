@@ -18,8 +18,8 @@ Since many of you reading this perhaps have never contributed to an open-source 
 
 The general process for contributing is as follows:
 
-1. Find something you want to add or fix, if you don't have one already. The [roadmap](https://github.com/homchom/recode/wiki/Roadmap) can also be a good place to look.
-2. If it's anything more than a very minor addition or simple bugfix, start by finding or creating a suggestion or issue report (don't create one if it already exists!). This can be done on our [Discord](https://discord.gg/GWxWtcwA2C), or via the [Issues](https://github.com/homchom/recode/issues) tab on GitHub. If there is anything you need to know before proceeding, a developer and/or contributor will tell you there.
+1. Find something you want to add or fix, if you don't have one already. Our [Discord](https://discord.gg/GWxWtcwA2C), the [Issues](https://github.com/homchom/recode/issues) tab on GitHub, and the [roadmap](https://github.com/homchom/recode/wiki/Roadmap) are all good places to look.
+2. If it's anything more than a very minor addition or simple bugfix, start by finding or creating a suggestion or issue report (don't create one if it already exists!). This can be done on our Discord or via the Issues tab. If there is anything you need to know before proceeding, a developer and/or contributor will tell you there.
 3. If you don't have one already, create a fork of the repository to make your code changes on, then create a new branch to make your changes on. If you are not comfortable with using Git or GitHub, see [below](https://github.com/homchom/recode/wiki/Contributing-to-recode#working-with-git).
 4. Once ready, submit your changes for approval by creating a [pull request](https://github.com/homchom/recode/pulls) (PR). Developers and contributors may comment on your PR requesting changes.
 
