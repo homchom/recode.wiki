@@ -1,3 +1,5 @@
+# This page is currently outdated. We are working on a new set of contribution pages.
+
 recode is an open-source mod, so anyone in the DiamondFire community is welcome (and encouraged!) to help with the project. However, there are a few pieces of information you should be aware of, and a few guidelines you should follow. This page lists them in detail, but don't be intimidated or afraid to contribute! Even if you're a beginner, we're happy to help.
 
 (This page is a work-in-progress and will be improved over time as feedback is gathered.)
