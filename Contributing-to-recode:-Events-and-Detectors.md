@@ -28,13 +28,15 @@ In this example, `RenderBlockEntitiesEvent` is an event, and the lambda expressi
 
 Syntactically, what separates *events* from *detectors* is that events are run *explicitly*, whereas detectors are run *algorithmically*. We will start with just events for now.
 
-### Declaring a `CustomEvent`
-
 Because events are run explicitly, actually declaring them is simple. You just need to specify what type of **context** the event provides, and what type of **result** it will return.
 - Event context can be thought of as a type of function parameters, or continuing with the DiamondFire analogy, the "Event Values" category of Game Values. However, because of how type parameters work in Java/Kotlin, we instead define one "context type" that contains all of the parameters.
 - The event result is what is returned by the event, specifically the `CustomEvent::run` function.
 
-The simplest way to create an event is the `createEvent` function, which returns a `CustomEvent`. It takes one parameter, [`resultCapture: (T) -> R`](https://kotlinlang.org/docs/lambdas.html) which generates the event's result from the event's context. Other variants of `CustomEvent` exist, such as `SimpleValidatedEvent`, which is explained later. What makes event context types especially powerful is that they can be mutable, meaning that event listeners can modify the context in order (However, such cases should be [thread-safe](https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html)).
+What makes event context types especially powerful is that they can be mutable, meaning that event listeners can modify the context in order (However, such cases should be [thread-safe](https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html)).
+
+### Implementing Custom Events
+
+The simplest way to create an event is the `createEvent` function, which returns a `CustomEvent`. It takes one parameter, [`resultCapture: (T) -> R`](https://kotlinlang.org/docs/lambdas.html), which generates the event's result from the event's context. These events then must be actually `run` somewhere, usually via a mixin. Note that other variants of `CustomEvent` exist, such as `SimpleValidatedEvent`, which is explained later.
 
 It's probably easiest to learn by example from here. Let's start with a simple one.
 
@@ -61,8 +63,26 @@ fun <T> createValidatedEvent() = createEvent<SimpleValidated<T>, Boolean> { it.i
 
 So we can see that `PlaySoundEvent` has the context type `SimpleValidated<ClientboundSoundPacket>` and the result type `Boolean`, where the result represents whether or not the event is "valid" or should be cancelled. (This is called a **validated event**. `SimpleValidated` is a mutable class with functions `validate` and `invalidate`.)
 
-### Implementing a `CustomEvent`
-
 ### Wrapping Fabric Events
 
+The Fabric API also has [its own version](https://fabricmc.net/wiki/tutorial:events) of the event pattern, which recode originally used. It had too many limitations for our use, but using Fabric events with recode is still useful if it means not having to write a mixin. That is why the `wrapFabricEvent()` function exists, which returns a `WrappedEvent`.
+
+Unlike recode's `CustomEvent`, which has direct context and result types, Fabric events are based on *listener* types themselves. For example, consider `JoinServerEvent`, which is a wrapper for Fabric's `ClientPlayConnectionEvents.JOIN`. `JOIN` listeners are not a generic lambda, but instead an instance of the `ClientPlayConnectionEvents.Join` [functional interface](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html). So to wrap a Fabric event, there must be a transformation function from context types to listener types, and this is exactly what the second parameter of `wrapFabricEvent()` is for.
+
+With that said, let's look at the declaration for `JoinServerEvent`:
+
+```kt
+object JoinServerEvent :
+    WrappedEvent<ServerJoinContext, Join> by
+        wrapFabricEvent(ClientPlayConnectionEvents.JOIN, { listener ->
+            Join { handler, sender, client -> listener(ServerJoinContext(handler, sender, client)) }
+        })
+
+data class ServerJoinContext(val handler: ClientPacketListener, val sender: PacketSender, val client: Minecraft)
+```
+
+The event transforms context objects of type `ServerJoinContext` into instances of `Join`. We know this looks confusing—we agree, and that is part of why we moved away from Fabric events :)
+
 ## Detectors and Requesters
+
+TODO
