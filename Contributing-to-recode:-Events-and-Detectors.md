@@ -121,6 +121,7 @@ val TeleportDetector = detector("teleport",
         instant(teleportPacket)
     }
 )
+```
 
 The main thing of note here is the `trial` function, which is explained in-depth in [its own wiki page](https://github.com/homchom/recode/wiki/Contributing-to-recode:-The-Trial-API). But the short explanation is that each detector has one or more *trials*, each with a *basis* (the event to derive from) and a tester function to determine what result (if any) to send from the detector.
 
