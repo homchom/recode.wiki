@@ -26,11 +26,11 @@ In this example, `RenderBlockEntitiesEvent` is an event, and the lambda expressi
 
 ## Events: Custom and Wrapped
 
-Syntactically, what separates *events* from *detectors* is that events are run **explicitly**, whereas detectors are run **algorithmically**. We will start with just events for now.
+Syntactically, what separates *events* from *detectors* is that events are run *explicitly*, whereas detectors are run *algorithmically*. We will start with just events for now.
 
 ### Declaring a `CustomEvent`
 
-Because events are run explicitly, actually declaring them is simple. You just need to specify what type of *context* the event provides, and what type of *result* it will return.
+Because events are run explicitly, actually declaring them is simple. You just need to specify what type of **context** the event provides, and what type of **result** it will return.
 - Event context can be thought of as a type of function parameters, or continuing with the DiamondFire analogy, the "Event Values" category of Game Values. However, because of how type parameters work in Java/Kotlin, we instead define one "context type" that contains all of the parameters.
 - The event result is what is returned by the event, specifically the `CustomEvent::run` function.
 
