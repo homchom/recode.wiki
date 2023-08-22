@@ -125,6 +125,8 @@ val TeleportDetector = detector("teleport",
 
 The main thing of note here is the `trial` function, which is explained in-depth in [its own wiki page](https://github.com/homchom/recode/wiki/Contributing-to-recode:-The-Trial-API). But the short explanation is that each detector has one or more *trials*, each with a *basis* (the event to derive from) and a tester function to determine what result (if any) to send from the detector.
 
+In the example above, the tester is the trailing lambda starting with `packet, _ ->`. The second lambda parameter is unused here, so an underscore is used, but this parameter is the *input* to the detector and can be accessed from the tester.
+
 ### Creating Requesters
 
 **Requesters** are detectors coupled with code for requesting results. For example, the "auto /chat local" feature works by calling `ChatLocalRequester.request()`, where `ChatLocalRequester` is defined as follows:
@@ -142,4 +144,10 @@ val ChatLocalRequester = requester("/chat local", DFStateDetectors.ChangeMode, t
 ))
 ```
 
-As you can see, most of it is the same, but there is an additional `start` parameter so that when `request()` is called, the `/chat local` command is sent in addition to detecting a result. Note that `ChatLocalRequester` is also a detector, so `ChatLocalRequester::detect` exists and works as expected.
+As you can see, most of it is the same, but there is an additional `start` parameter so that when `request()` is called, the `/chat local` command is sent in addition to detecting a result. The tester also has an additional parameter appended, `isRequest`, a boolean which denotes whether the entry in question is a request or a regular `detect` call. `isRequest` is particularly useful for nesting requesters.
+
+Note that `ChatLocalRequester` is also a detector, so `ChatLocalRequester::detect` exists and works as expected.
+
+### Appendix: Message Parsers
+
+recode handles system messages from DiamondFire in a bit of a specialized way, since the detection process is pretty standardized: listen to `ReceiveChatMessageEvent` and parse the raw message, usually with a [regular expression](https://docs.oracle.com/javase/tutorial/essential/regex/). Rather than parse every message dozens of times, they are matched in order against a list of `MessageParser` objects. This wiki page won't go in-depth on how to add your own message parsers, but it's not complicated; just know that they exist and are intended to be used, and look at a file like `StateMessages.kt` for reference.
