@@ -85,4 +85,60 @@ The event transforms context objects of type `ServerJoinContext` into instances 
 
 ## Detectors and Requesters
 
-TODO
+If you wanted to write an event that is derived from another event, the most primitive way to do so would be something like this:
+
+```kt
+object TeleportEvent : CustomEvent<ClientboundPlayerPositionPacket, Unit> by createEvent() {
+    init {
+        depend(module(null) { m ->
+            m.onEnable {
+                ReceiveGamePacketEvent.listenEach { packet ->
+                    if (packet is ClientboundPlayerPositionPacket) run(packet)
+                }
+            }
+            m
+        })
+    }
+}
+```
+
+You should never actually do this specifically, because there is a function `Listenable<T>::filterIsInstance` which does the same thing:
+
+```kt
+val TeleportEvent = ReceiveGamePacketEvent.filterIsInstance<ClientboundPlayerPositionPacket>()
+```
+
+This works, and in fact recode uses it in multiple places. So why do we have *detectors*? The answer is similar to why Java has both arrays and lists: detectors are heavy-duty, and generally preferred. Specifically, as much of recode is implemented without cooperation by the DiamondFire plugin, we have to make complicated inferences. How can we (relatively) safely determine that a message received from the server is actually a /locate message, one that was received specifically to update the player's state?
+
+### Creating Detectors
+
+Enter **detectors**. The above example as a detector would look like this:
+
+```kt
+val TeleportDetector = detector("teleport",
+    trial(ReceiveGamePacketEvent, Unit) { packet, _ ->
+        val teleportPacket = packet as? ClientboundPlayerPositionPacket ?: fail()
+        instant(teleportPacket)
+    }
+)
+
+The main thing of note here is the `trial` function, which is explained in-depth in [its own wiki page](https://github.com/homchom/recode/wiki/Contributing-to-recode:-The-Trial-API). But the short explanation is that each detector has one or more *trials*, each with a *basis* (the event to derive from) and a tester function to determine what result (if any) to send from the detector.
+
+### Creating Requesters
+
+**Requesters** are detectors coupled with code for requesting results. For example, the "auto /chat local" feature works by calling `ChatLocalRequester.request()`, where `ChatLocalRequester` is defined as follows:
+
+```kt
+val ChatLocalRequester = requester("/chat local", DFStateDetectors.ChangeMode, trial(
+    ReceiveChatMessageEvent,
+    Unit,
+    start = { sendCommand("chat local") },
+    tests = { (text), _, _ ->
+        val message = "$MAIN_ARROW Chat is now set to Local. You will only see messages from players on " +
+                "your plot. Use /chat to change it again."
+        text.equalsUnstyled(message).instantUnitOrNull()
+    }
+))
+```
+
+As you can see, most of it is the same, but there is an additional `start` parameter so that when `request()` is called, the `/chat local` command is sent in addition to detecting a result. Note that `ChatLocalRequester` is also a detector, so `ChatLocalRequester::detect` exists and works as expected.
