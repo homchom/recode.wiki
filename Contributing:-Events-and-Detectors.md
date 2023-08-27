@@ -122,7 +122,7 @@ In the example above, the tester is the trailing lambda starting with `packet, _
 
 ### Creating Requesters
 
-**Requesters** are detectors coupled with code for requesting results. For example, the "auto /chat local" feature works by calling `ChatLocalRequester.request()`, where `ChatLocalRequester` is defined as follows:
+**Requesters** are detectors coupled with code for requesting responses. For example, the "auto /chat local" feature works by calling `ChatLocalRequester.request()`, where `ChatLocalRequester` is defined as follows:
 
 ```kt
 val ChatLocalRequester = requester("/chat local", DFStateDetectors.ChangeMode, trial(
