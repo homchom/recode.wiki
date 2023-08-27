@@ -50,7 +50,20 @@ In the example of `JoinDFDetector` above, `basis == JoinServerEvent` and `defaul
 
 ## `TrialScope`
 
-TODO
+The `tests` parameter is (at its base) of type `Trial.Tester<T, B, R>`, so let's take a quick look at that interface:
+
+```kt
+fun interface Tester<T, B, R : Any> {
+    fun TrialScope.runTests(baseContext: B, input: T, isRequest: Boolean): TrialResult<R>?
+
+    fun runTestsIn(scope: TrialScope, input: T, baseContext: B, isRequest: Boolean) =
+        scope.runTests(baseContext, input, isRequest)
+}
+```
+
+As we can see, the single abstract method has a [receiver](https://kotlinlang.org/docs/lambdas.html#function-literals-with-receiver) of type `TrialScope`. This means that all tester functions have access to an instance of `TrialScope`, which is where most of the power of trials comes from. Since it is a receiver, not a parameter, you can access everything in `TrialScope` without qualification.
+
+So what can we actually do? Well first, as mentioned before all tests must return a result.
 
 ## Writing Good Trials
 
