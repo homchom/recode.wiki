@@ -63,7 +63,18 @@ fun interface Tester<T, B, R : Any> {
 
 As we can see, the single abstract method has a [receiver](https://kotlinlang.org/docs/lambdas.html#function-literals-with-receiver) of type `TrialScope`. This means that all tester functions have access to an instance of `TrialScope`, which is where most of the power of trials comes from. Since it is a receiver, not a parameter, you can access everything in `TrialScope` without qualification.
 
-So what can we actually do? Well first, as mentioned before all tests must return a result.
+So what can we actually do? Well first, as mentioned before all tests must return a result. Specifically, results must either be `instant`, or they can be `suspending`, meaning they are determined asynchronously. It so happens that `instant` and `suspending` are both members of `TrialScope` for returning from testers. Notice that `JoinDFDetector` returns a `suspending` result.
+
+The function passed to `suspending` is of type `suspend TrialScope.() -> R?`, so it can call any suspending functions. However, there are two especially useful `TrialScope` members designed for use here: `add` and `test`. I mentioned earlier the example of active booster messages being sent as 3 messages; in the world of trials, these can be tested for one at a time, written imperatively:
+1. Instead of keeping track of state in an event listener, additional "temporary" event listeners can be created with the `TrialScope::add` function. It returns a [channel](https://kotlinlang.org/docs/channels.html) of event contexts. There is also `addOptional`, which returns a `Queue` and is better for optional events because it does not suspend. Both of these should be written **before** the `suspending` block, to prevent race conditions.
+2. Once the channels and queues have been added, they can be easily mandated with `TrialScope::test`, which matches the context against a non-null predicate for the given number of `attempts`. It returns a `TestResult` object, which is a wrapper for the test result.
+3. In most cases, a failed test result means the trial should also fail. To *bind* the result as such, simply prefix the `test` call with the `+` operator.
+
+All three of these steps can be found in the JoinDFDetector example. Do you see them?
+
+There are also other members of `TrialScope`, such as `requireTrue`, which is a convenience function for binding instant boolean values. Note that `TrialScope` implements `NullableScope`, a type defined by recode, so calls to `fail()` end the trial early; `NullPointerException`s do as well, which is why the non-null assertion operator `!!` is often used in trials.
+
+For full API information about `TrialScope`, see its [KDoc](https://kotlinlang.org/docs/kotlin-doc.html).
 
 ## Writing Good Trials
 
