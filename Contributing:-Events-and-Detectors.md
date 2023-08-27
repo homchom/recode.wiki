@@ -9,8 +9,8 @@ On DiamondFire, each event can only be placed once per plot, and any code that s
 Here is an example of how recode uses events; the code below is a snippet taken from the "Sign Render Distance" feature.
 
 ```kt
-val FSignRenderDistance = feature("Sign Render Distance") { module ->
-    module.onEnable {
+val FSignRenderDistance = feature("Sign Render Distance") {
+    onEnable {
         RenderBlockEntitiesEvent.listenEach { context ->
             for (element in context) {
                 val blockEntity = element.value
@@ -18,7 +18,6 @@ val FSignRenderDistance = feature("Sign Render Distance") { module ->
             }
         }
     }
-    module
 }
 ```
 
@@ -41,8 +40,7 @@ The simplest way to create an event is the `createEvent` function, which returns
 It's probably easiest to learn by example from here. Let's start with a simple one.
 
 ```kt
-object ReceiveGamePacketEvent :
-    CustomEvent<Packet<*>, Unit> by createEvent()
+val ReceiveGamePacketEvent = createEvent<Packet<*>>()
 ```
 
 - The *context type* of `ReceiveGamePacketEvent` is `Packet<*>`, because the only information passed to listeners is what packet was received.
@@ -51,11 +49,10 @@ object ReceiveGamePacketEvent :
 Another example:
 
 ```kt
-object PlaySoundEvent :
-    SimpleValidatedEvent<ClientboundSoundPacket> by createValidatedEvent()
+val PlaySoundEvent = createValidatedEvent<ClientboundSoundPacket>()
 ```
 
-This event is [delegated](https://kotlinlang.org/docs/delegation.html) to the event returned by `createValidatedEvent()`, which is defined below:
+Where `createValidatedEvent()` is defined below:
 
 ```kt
 fun <T> createValidatedEvent() = createEvent<SimpleValidated<T>, Boolean> { it.isValid }
@@ -72,11 +69,9 @@ Unlike recode's `CustomEvent`, which has direct context and result types, Fabric
 With that said, let's look at the declaration for `JoinServerEvent`:
 
 ```kt
-object JoinServerEvent :
-    WrappedEvent<ServerJoinContext, Join> by
-        wrapFabricEvent(ClientPlayConnectionEvents.JOIN, { listener ->
-            Join { handler, sender, client -> listener(ServerJoinContext(handler, sender, client)) }
-        })
+val JoinServerEvent = wrapFabricEvent(ClientPlayConnectionEvents.JOIN) { listener ->
+    Join { handler, sender, client -> listener(ServerJoinContext(handler, sender, client)) }
+}
 
 data class ServerJoinContext(val handler: ClientPacketListener, val sender: PacketSender, val client: Minecraft)
 ```
@@ -88,18 +83,16 @@ The event transforms context objects of type `ServerJoinContext` into instances 
 If you wanted to write an event that is derived from another event, the most primitive way to do so would be something like this:
 
 ```kt
-object TeleportEvent : CustomEvent<ClientboundPlayerPositionPacket, Unit> by createEvent() {
-    init {
-        depend(module(null) { m ->
-            m.onEnable {
+val TeleportEvent = createEvent<ClientboundPlayerPositionPacket>()
+    .apply {
+        depend(Power(
+            onEnable = {
                 ReceiveGamePacketEvent.listenEach { packet ->
                     if (packet is ClientboundPlayerPositionPacket) run(packet)
                 }
             }
-            m
-        })
+        )
     }
-}
 ```
 
 You should never actually do this specifically, because there is a function `Listenable<T>::filterIsInstance` which does the same thing:
