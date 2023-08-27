@@ -11,29 +11,29 @@ One solution would be to manage a counter variable and listen for it like that, 
 The Trial API is not the objective solution, but it was developed as a way to unify and solve these problems. It also doesn't make trivial the hard task of working against the DiamondFire plugin, but it makes it more pleasurable and standardized. With that said, let's take a look at the actual API.
 
 ```kt
-object JoinDFDetector :
-    Detector<Unit, JoinDFInfo> by detector("DF join",
-        trial(JoinServerEvent, Unit) { _, _ ->
-            requireFalse(isOnDF) // if already on DF, this is a node switch and should not be tested
-            requireTrue(mc.currentServer.ipMatchesDF)
+val JoinDFDetector = detector("DF join",
+    trial(JoinServerEvent, Unit) { _, _ ->
+        requireFalse(isOnDF) // if already on DF, this is a node switch and should not be tested
+        requireTrue(mc.currentServer.ipMatchesDF)
 
-            val messages = ReceiveChatMessageEvent.add()
-            val tipMessage = ActiveBoosterInfo.detect(null).map(::Case).addOptional()
+        val messages = ReceiveChatMessageEvent.add()
+        val tipMessage = ActiveBoosterInfo.detect(null).map(::Case).addOptional()
 
-            val disconnect = DisconnectFromServerEvent.add()
-            suspending {
-                failOn(disconnect)
+        val disconnect = DisconnectFromServerEvent.add()
+        suspending {
+            failOn(disconnect)
 
-                val patch = +test(messages, unlimited) { (text) ->
-                    patchRegex.matchEntireUnstyled(text)?.groupValues?.get(1)
-                }
-
-                val locateMessage = StateMessages.Locate.request(mc.player!!.username, true)
-
-                val canTip = tipMessage.any { (message) -> message?.canTip ?: false }
-                JoinDFInfo(locateMessage.state.node, patch, canTip)
+            val patch = +test(messages, unlimited) { (text) ->
+                patchRegex.matchEntireUnstyled(text)?.groupValues?.get(1)
             }
-        })
+
+            val locateMessage = StateMessages.Locate.request(mc.player!!.username, true)
+
+            val canTip = tipMessage.any { (message) -> message?.canTip ?: false }
+            JoinDFInfo(locateMessage.state.node, patch, canTip)
+        }
+    }
+)
 ```
 
 There's a lot going on here, so let's unpack it one at a time.
