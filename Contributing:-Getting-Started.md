@@ -65,6 +65,7 @@ So far we have not discussed how to actually add features or make changes proper
 
 - [Features and power]()
 - [Events and detectors](https://github.com/homchom/recode/wiki/Contributing:-Events-and-Detectors)
+- [Mixins and how to actually use them](https://github.com/homchom/recode/wiki/Contributing:-Mixins)
 - [The Trial API](https://github.com/homchom/recode/wiki/Contributing:-The-Trial-API)
 
 Again, don't be shy! We're happy to help on Discord and would appreciate feedback on how to improve these pages.
