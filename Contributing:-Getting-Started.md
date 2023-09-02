@@ -63,7 +63,7 @@ Git is what we use to track and manage changes to the code by different people. 
 ## Next Steps
 So far we have not discussed how to actually add features or make changes properly; the remaining wiki pages cover that and we recommend reading them in the order below. Topics include:
 
-- [Features and power]()
+- [Features and power](https://github.com/homchom/recode/wiki/Contributing:-Powering-Features)
 - [Events and detectors](https://github.com/homchom/recode/wiki/Contributing:-Events-and-Detectors)
 - [Mixins and how to actually use them](https://github.com/homchom/recode/wiki/Contributing:-Mixins)
 - [The Trial API](https://github.com/homchom/recode/wiki/Contributing:-The-Trial-API)
