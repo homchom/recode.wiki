@@ -17,7 +17,7 @@ val FSignRenderDistance = feature("Sign Render Distance") {
 }
 ```
 
-You can ignore everything after `RenderBlockEntitiesEvent` for now; beyond that, there's really nothing else to it yet. Eventually, features will also abstract away configurations, commands, etc. This is because recode is very diverse and modular, and we wish to write features in one place as *what* they are, not all over as *how* they work.
+You can ignore everything after `RenderBlockEntitiesEvent` for now; beyond that, there's really nothing else to it yet. Eventually, features will also abstract away configurations, commands, etc. This is because recode is very diverse and modular, and we wish to write features in one place as *what* they do, not all over the codebase requiring knowledge of *how* they work.
 
 ## Asynchronous Code with `Power`
 
