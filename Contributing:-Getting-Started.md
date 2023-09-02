@@ -24,6 +24,12 @@ The general process for contributing is as follows:
 3. If you don't have one already, create a fork of the repository to make your code changes on, then create a new branch to make your changes on. If you are not comfortable with using Git or GitHub, see [below](https://github.com/homchom/recode/wiki/Contributing-to-recode#working-with-git).
 4. Once ready, submit your changes for approval by creating a [pull request](https://github.com/homchom/recode/pulls) (PR). Developers and contributors may comment on your PR requesting changes.
 
+## Creating Your Fork
+
+## Additional Notes
+
+The following are things you should keep in mind, but are not strictly related to recode.
+
 ### Safety and Convention
 
 Writing safe and clean code is important to ensure that the code you write is (mostly) bug-free, doesn't cause unintended effects, and can be easily read and changed by others. By "safe" code I mean code that follows statically typed coding practices, and by "clean" code I mean code that follows Java and Kotlin [coding conventions](https://kotlinlang.org/docs/coding-conventions.html) within reason and isn't over-complicated or over-engineered.
@@ -51,8 +57,6 @@ Git is what we use to track and manage changes to the code by different people. 
 1. **Create one pull request per feature or fix.** We don't want unrelated changes in the same pull request because that makes it much harder to approve, deny, or comment/request changes on individual features or groups of code. Changes/fixes can share a pull request if they are very related.
 2. **Always create a new branch before starting something new.** This is because pull requests are created from branches, not specific changes. If you create a pull request from a branch and then make new changes on that branch, those new changes are automatically applied to the pull request as well, and as mentioned above we don't want unrelated changes and fixes in the same pull request.
 3. **Be careful with rebase.** Git provides two options when combining your local changes and changes from a repository: merge and rebase. If there are no merge conflicts, meaning the two sets of changes can be safely combined without issue, then these two are the same. But when there *are* conflicts, it is important to be careful with rebase. If you are unsure, just stick to merge, but if you are going to rebase, **ONLY do so if you have not pushed anything since**. This is because rebase rewrites commit history to make your local changes the newest, rather than introducing additional merge commits. This leads to a cleaner Git tree but **overwrites commit history**, so using it with already public commits is an absolute no-no.
-
-## Creating Your Fork
 
 ## Next Steps
 So far we have not discussed how to actually add features or make changes properly; the remaining wiki pages cover that and we recommend reading them in the order below. Topics include:
