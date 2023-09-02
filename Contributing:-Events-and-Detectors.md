@@ -21,7 +21,7 @@ val FSignRenderDistance = feature("Sign Render Distance") {
 }
 ```
 
-In this example, `RenderBlockEntitiesEvent` is an event, and the lambda expression passed to `listenEach` is a listener. When the event is run with `RenderBlockEntitiesEvent.run()`, the listener code (starting with `for (element in context)` runs with it. What makes these events (and specifically event listeners) so useful for recode is it allows us to group together code by *what* feature they are a part of, not *how* they are implemented.
+In this example, `RenderBlockEntitiesEvent` is an event, and the lambda expression passed to `listenEach` is a listener. When the event is run with `RenderBlockEntitiesEvent.run()`, the listener code (starting with `for (element in context)` runs with it. What makes these events (and specifically event listeners) so useful for recode is it allows us to group together code by *what* feature they are a part of, not *how* they are implemented. (Sound familiar?)
 
 ## Events: Custom and Wrapped
 
