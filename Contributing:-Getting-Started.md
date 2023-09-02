@@ -38,7 +38,7 @@ Writing safe and clean code is important to ensure that the code you write is (m
 
 1. Avoid reliance on runtime errors as much as possible, as those lead to crashes. Prefer static typing and compile errors, but when necessary, try/catch your code properly. **Don't just catch all exceptions and print the stack trace.**
 2. Write abstract and polymorphic code when appropriate. Prefer interfaces to open inheritance (`sealed` classes and `private open` classes are fine).
-3. Don't work with threads directly. Use the [kotlinx.coroutines](https://kotlinlang.org/docs/coroutines-overview.html) library when concurrent or parallel code is needed. Note that this is a pretty complicated library, as asynchronous code is hard to write safely in general, so if you don't feel comfortable with this, let someone else do it instead.
+3. Don't work with threads directly. In simple cases use the `Power` class provided by recode, which works in tandem with the [kotlinx.coroutines](https://kotlinlang.org/docs/coroutines-overview.html) library. In more complicated cases you may use `CoroutineScope`. Note that this is a pretty complicated library, as asynchronous code is hard to write safely in general, so if you don't feel comfortable with this, let someone else do it instead.
 
 ### Kotlin
 
