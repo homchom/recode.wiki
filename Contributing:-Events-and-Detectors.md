@@ -6,7 +6,7 @@ On DiamondFire, each event can only be placed once per plot, and any code that s
 
 ### Events in Practice
 
-Here is an example of how recode uses events; the code below is a snippet taken from the "Sign Render Distance" feature.
+Here is an example of how recode uses events; the code below is a snippet taken from the "Sign Render Distance" feature (as seen in "Powering Features").
 
 ```kt
 val FSignRenderDistance = feature("Sign Render Distance") {
