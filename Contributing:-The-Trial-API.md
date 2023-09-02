@@ -78,4 +78,10 @@ For full API information about `TrialScope`, see its [KDoc](https://kotlinlang.o
 
 ## Writing Good Trials
 
-TODO
+Trials can get very complicated very quickly, and as such they are considered recode's most advanced API. While you are encouraged to try and work with them, if you do not feel you have adequate experience to submit a trial-based PR, feel free to collaborate with someone else who can help.
+
+With that said, there are a few high-level rules for writing good trials:
+
+1. **Trials should never succeed accidentally.** While false positives are often impossible to avoid, at the very least a player should not be able to inconspicuously create a game that messes with a recode trial. For example, there exist "DF in DF" plots that may send messages identical to DiamondFire's messages; good trials should take extra steps like sending `/locate` to mitigate this.
+2. **Trials should never have [race conditions](https://en.wikipedia.org/wiki/Race_condition).** This is why `add` and `test` are separate functions. Make sure that your trials never rely on one action being slower or faster than another.
+3. **Trials should be reasonably efficient.** There are often many ways to achieve the same result with trials, and while there is of course bound to be overhead from the API, extra costs should be kept to a minimum.
