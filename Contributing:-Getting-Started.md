@@ -26,6 +26,8 @@ The general process for contributing is as follows:
 
 ## Creating Your Fork
 
+TODO
+
 ## Additional Notes
 
 The following are things you should keep in mind, but are not strictly related to recode.
