@@ -1,5 +1,7 @@
 As explained in the section on [detectors](https://github.com/homchom/recode/wiki/Contributing:-Events-and-Detectors#detectors-and-requesters), **trials** are the backbone of writing events that are based on other events. This supplemental page explains what trials are, why they are, and how they can be written effectively.
 
+**Note:** Trials can get very complicated very quickly, and as such they are considered recode's most advanced API. While you are encouraged to try and work with them, if you do not feel you have adequate experience to submit a trial-based PR, feel free to collaborate with someone else who can help.
+
 ### Understanding Trials
 
 Consider the "auto /tip" feature. If you were coding it from scratch, how would you detect active boosters on server joins?
@@ -78,9 +80,7 @@ For full API information about `TrialScope`, see its [KDoc](https://kotlinlang.o
 
 ## Writing Good Trials
 
-Trials can get very complicated very quickly, and as such they are considered recode's most advanced API. While you are encouraged to try and work with them, if you do not feel you have adequate experience to submit a trial-based PR, feel free to collaborate with someone else who can help.
-
-With that said, there are a few high-level rules for writing good trials:
+There are a few high-level rules for writing good trials:
 
 1. **Trials should never succeed accidentally.** While false positives are often impossible to avoid, at the very least a player should not be able to inconspicuously create a game that messes with a recode trial. For example, there exist "DF in DF" plots that may send messages identical to DiamondFire's messages; good trials should take extra steps like sending `/locate` to mitigate this.
 2. **Trials should never have [race conditions](https://en.wikipedia.org/wiki/Race_condition).** This is why `add` and `test` are separate functions. Make sure that your trials never rely on one action being slower or faster than another.
