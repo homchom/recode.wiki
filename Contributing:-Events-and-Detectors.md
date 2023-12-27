@@ -109,8 +109,8 @@ Enter **detectors**. The above example as a detector would look like this:
 
 ```kt
 val TeleportDetector = detector("teleport",
-    trial(ReceiveGamePacketEvent, Unit) { packet, _ ->
-        val teleportPacket = packet as? ClientboundPlayerPositionPacket ?: fail()
+    trial(ReceiveGamePacketEvent, Unit) t@{ packet, _ ->
+        val teleportPacket = packet as? ClientboundPlayerPositionPacket ?: return@t null
         instant(teleportPacket)
     }
 )
