@@ -24,11 +24,7 @@ The general process for contributing is as follows:
 3. If you don't have one already, create a fork of the repository to make your code changes on, then create a new branch to make your changes on. If you are not comfortable with using Git or GitHub, see [below](https://github.com/homchom/recode/wiki/Contributing-to-recode#working-with-git).
 4. Once ready, submit your changes for approval by creating a [pull request](https://github.com/homchom/recode/pulls) (PR). Developers and contributors may comment on your PR requesting changes.
 
-## Creating Your Fork
-
-TODO
-
-## Additional Notes
+## Working with Tools
 
 The following are things you should keep in mind, but are not strictly related to recode.
 
@@ -52,7 +48,7 @@ You will want to especially be familiar with the following concepts, as recode u
 4. [The `by` keyword](https://kotlinlang.org/docs/delegation.html)
 5. [Scope functions](https://kotlinlang.org/docs/scope-functions.html)
 
-### Working with Git
+### Git
 
 Git is what we use to track and manage changes to the code by different people. This page is not a Git tutorial, but because it is so easy to mess up while using, and fixing issues with Git can be a massive pain, I wanted to put some basic tips here and address some common pitfalls.
 
