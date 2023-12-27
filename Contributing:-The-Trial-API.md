@@ -2,7 +2,7 @@ As explained in the section on [detectors](https://github.com/homchom/recode/wik
 
 **Note:** Trials can get very complicated very quickly, and as such they are considered recode's most advanced API. While you are encouraged to try and work with them, if you do not feel you have adequate experience to submit a trial-based PR, feel free to collaborate with someone else who can help.
 
-### Understanding Trials
+## Understanding Trials
 
 Consider the "auto /tip" feature. If you were coding it from scratch, how would you detect active boosters on server joins?
 
