@@ -57,6 +57,7 @@ With all of that said, we can finally create a mixin. They look like this:
 ```java
 @Mixin(ClientPacketListener.class)
 public abstract class MClientPacketListener {
+    // ...
 }
 ```
 
