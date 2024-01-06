@@ -50,7 +50,7 @@ If this is your project's first mixin and your mixin package is not already defi
 
 Similarly to before, `<mixin_package>` should be the mixin package, as you would write it in an `import` statement. Other properties such as `compatibilityLevel` can be adjusted as desired. This new file is where you will register your mixins as you create them. `client` is for client-side only mixins, `server` is for server-side only mixins, and `mixins` is for mixins on both sides.
 
-### Creating Mixins
+### Mixin Files
 
 With all of that said, we can finally create a mixin. They look like this:
 
