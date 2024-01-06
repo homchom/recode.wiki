@@ -22,6 +22,48 @@ Mixin is a "bytecode weaving" library that seeks to mitigate these problems as m
 
 I will explain each one and how recode uses them.
 
+## Creating Mixins
+
+Whether you want to inject an interface or a callback, you still need to first create the mixin. To do so, we need to talk about the mixin package.
+
+### The Mixin Package
+
+Since mixins only modify bytecode, they are actually not needed at runtime. Mixin enforces this by requiring all mixin files be in a specially designated "mixin package", and no runtime constructs can go in this package.
+
+If this is your project's first mixin and your mixin package is not already defined, you can do so like this:
+1. In your mod's `fabric.mod.json`, add the property `"mixins": "<mod_id>.mixins.json"`, where `<mod_id>` is your Mod ID.
+2. Then create this file as a sibling to `fabric.mod.json`; the file should look like this:
+
+```json
+{
+    "required": true,
+    "package": "<mixin_package>",
+    "compatibilityLevel": "JAVA_17",
+    "mixins": [],
+    "client": [],
+    "server": [],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
+```
+
+Similarly to before, `<mixin_package>` should be the mixin package, as you would write it in an `import` statement. Other properties such as `compatibilityLevel` can be adjusted as desired. This new file is where you will register your mixins as you create them. `client` is for client-side only mixins, `server` is for server-side only mixins, and `mixins` is for mixins on both sides.
+
+### Creating Mixins
+
+With all of that said, we can finally create a mixin. They look like this:
+
+```java
+@Mixin(ClientPacketListener.class)
+public abstract class MClientPacketListener {
+}
+```
+
+Notice the `@Mixin` annotation, and notice that the class is `abstract`. You then also need to register this class in the mixin JSON file, which you do by adding the subpackage to one of the arrays (`mixins`, `client`, or `server`). Since recode is a client-side mod, all recode mixins will go in `client`; for example, [this mixin](https://github.com/homchom/recode/blob/main/src/main/java/io/github/homchom/recode/mixin/multiplayer/MClientPacketListener.java)'s subpackage string is `multiplayer.MClientPacketListener` because it is in a `multiplayer` package nested within the mixin package.
+
+Also notice the name; the name is not super important, as long as you are consistent. Some mods would name this `ClientPacketListenerMixin`, but recode uses the convention of prefixing all mixins with the letter M.
+
 ## Interface Injection: *Exposing* Minecraft's Implementation
 
 ## Callback Injection: *Modifying* Minecraft's Implementation
