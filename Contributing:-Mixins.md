@@ -15,7 +15,7 @@ Changing code that we didn't write is actually very hard. If you're familiar wit
 1. **The code can change at any time.** For example, we don't want to change Minecraft's code by replacing its code with our own, because if a new feature is ever added, that feature wouldn't be present in our overwritten code! There are many more cases where this is a problem.
 2. **The code is compiled.** Minecraft is written in normal, readable Java, but when it is downloaded by the launcher, it is downloaded as a compiled "jar file" which is optimized for performance. The jar file contains what is called **bytecode**. To change Minecraft's code, we have to work with this bytecode, and that's often harder than it sounds.
 
-Mixin is a "bytecode weaving" library that seeks to mitigate these problems as much as possible, with a clever framework and helpful debugging tools. It also streamlines the process greatly and makes it easier than ever before to change Minecraft's bytecode. Each class we write using Mixin is called a "mixin". There are actually two very different ways mixins allows us to change bytecode:
+Mixin is a "bytecode weaving" library that seeks to mitigate these problems as much as possible, with a clever framework and set of conventions, and helpful debugging tools. It also streamlines the process greatly and makes it easier than ever before to change Minecraft's bytecode. Each class we write using Mixin is called a "mixin". There are actually two very different ways mixins allows us to change bytecode:
 
 1. **Interface injection**, making an external class implement our own interface.
 2. **Callback injection**, adding our own code to an external method.
@@ -65,6 +65,42 @@ Notice the `@Mixin` annotation, and notice that the class is `abstract`. You the
 
 Also notice the name; the name is not super important, as long as you are consistent. Some mods would name this `ClientPacketListenerMixin`, but recode uses the convention of prefixing all mixins with the letter M.
 
+Lastly, notice that the mixin is written in Java, not Kotlin. Because the Mixin library expects specific bytecode, **mixins must always be written in Java**. Trying to do otherwise is technically possible, but futile and counterproductive.
+
 ## Interface Injection: *Exposing* Minecraft's Implementation
+
+Interface injection is by far the less common of the mixin techniques, but it is easier to understand and do well, so we will start with it. Consider recode's side chat feature: to make it work smoothly, we often need to get the `SideChat` instance from various classes (such as `MChatListener`). But the `SideChat` instance is itself defined in a mixin! Interface injection is how we *expose* it.
+
+```java
+@Mixin(Gui.class)
+public abstract class MGui implements DGuiWithSideChat {
+    @Unique
+    private final SideChat sideChat = new SideChat();
+
+    // ...
+
+    @NotNull
+    @Override
+    public SideChat getRecode$sideChat() {
+        return sideChat;
+    }
+}
+```
+
+To make an external class implement our interface, we simply add `implements <interface>` to the mixin (in place of the actual class). We can then implement the interface's members like normal.
+
+There are two important conventions to note here. First, note that we prefix the interface with the letter D. The D stands for "duck", as in "duck interface", and is a technical term that we use to mean an interface added after compilation. However, the prefix is again a recode-specific convention. More importantly, notice that we prefix properties and functions with `<mod_id>$`; this is to keep the interfaces from colliding with other mods. For private members, this is not necessary, because we can (and should) add the `@Unique` annotation as shown above.
+
+### Using Injected Interfaces
+
+Since the rest of the mod's code, at compile time, does not yet know about this duck interface, we have to use casts to access it. Observe this method from `MChatListener`:
+
+```java
+@Unique
+private SideChat getSideChat() {
+    var gui = (DGuiWithSideChat) Minecraft.getInstance().gui;
+    return gui.getRecode$sideChat();
+}
+```
 
 ## Callback Injection: *Modifying* Minecraft's Implementation
