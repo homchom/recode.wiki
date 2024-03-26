@@ -44,7 +44,7 @@ You will want to especially be familiar with the following concepts, as recode u
 
 1. [Extensions](https://kotlinlang.org/docs/extensions.html)
 2. [Kotlin lambdas and `inline` functions](https://kotlinlang.org/docs/inline-functions.html)
-3. [`sealed` types and `object`s](https://kotlinlang.org/docs/object-declarations.html)
+3. [`sealed`, `data`, and `object`](https://kotlinlang.org/docs/object-declarations.html)
 4. [The `by` keyword](https://kotlinlang.org/docs/delegation.html)
 5. [Scope functions](https://kotlinlang.org/docs/scope-functions.html)
 
